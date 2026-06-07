@@ -2,8 +2,8 @@
 FROM python:3.11-slim
 
 # Variáveis para evitar arquivos desnecessários
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
 
 # Diretório de trabalho
 WORKDIR /app
@@ -12,17 +12,17 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y \
     gcc \
     libpq-dev \
-    netcat-openbsd \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    netcat-openbsd
 
 # Copiar requirements
 COPY requirements.txt .
 
-# Instalar dependências Python + SpaCy
-RUN pip install --upgrade pip \
-    && pip install -r requirements.txt \
-    && python -m spacy download pt_core_news_md
+# Instalar dependências Python
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+# Baixa o modelo do SpaCy durante o build
+RUN python -m spacy download pt_core_news_md
 
 # Copiar código do projeto
 COPY . .
